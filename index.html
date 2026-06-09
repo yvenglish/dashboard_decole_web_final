@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Pedagógico | Decole</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="screen-dashboard">
+    <header class="hero">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <nav class="topbar">
+        <img src="assets/logo-decole.jpeg" alt="Decole Treinamento Profissional" class="logo" />
+        <div class="identity">
+          <strong>Dashboard Pedagógico</strong>
+          <span>Informática • Professora Yasmin Vizeu</span>
+        </div>
+        <button class="export-btn" onclick="exportReport()">Exportar relatório PDF</button>
+      </nav>
+      <section class="hero-copy">
+        <span class="eyebrow">Relatório de acompanhamento • Fevereiro a Junho de 2026</span>
+        <h1>Dashboard Pedagógico de Informática</h1>
+        <p>Análise do primeiro semestre com foco em evolução dos indicadores, redução de atrasos, alunos em atenção preventiva e base consolidada de junho.</p>
+      </section>
+    </header>
+
+    <section class="toolbar-card">
+      <input id="searchInput" type="search" placeholder="Buscar aluno, curso ou status..." oninput="filterTable()" />
+      <select id="statusFilter" onchange="filterTable()">
+        <option value="">Todos os status</option>
+        <option value="CERTO">Em dia</option>
+        <option value="MÉDIO">Atenção preventiva</option>
+        <option value="ATRASADO">Atrasados</option>
+      </select>
+      <select id="riskFilter" onchange="filterTable()">
+        <option value="">Todos os riscos</option>
+        <option value="alto">Risco alto</option>
+        <option value="moderado">Risco moderado</option>
+        <option value="preventivo">Atenção preventiva</option>
+        <option value="regular">Regular</option>
+      </select>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi"><span>Total de alunos</span><strong>33</strong><small>Base consolidada de junho</small></article>
+      <article class="kpi good"><span>Em dia</span><strong>16</strong><small>48,5% dos alunos</small></article>
+      <article class="kpi warn"><span>Atenção preventiva</span><strong>7</strong><small>21,2% dos alunos</small></article>
+      <article class="kpi danger"><span>Atrasados</span><strong>9</strong><small>27,3% dos alunos</small></article>
+      <article class="kpi highlight"><span>Redução de atrasos</span><strong>64%</strong><small>25 em fevereiro → 9 em junho</small></article>
+    </section>
+
+    <section class="grid-two">
+      <article class="panel wide-panel">
+        <div class="panel-header"><div><span class="section-label">Evolução semestral</span><h2>Alunos em dia x atrasados</h2></div><span class="pill">Fev • Mar • Jun</span></div>
+        <div class="bar-chart" aria-label="Gráfico de evolução semestral">
+          <div class="bar-row"><span>Fevereiro</span><div class="bars"><b class="bar good-bar" style="width:69%">18 em dia</b><b class="bar danger-bar" style="width:96%">25 atrasados</b></div></div>
+          <div class="bar-row"><span>Março</span><div class="bars"><b class="bar good-bar" style="width:100%">26 em dia</b><b class="bar danger-bar" style="width:69%">18 atrasados</b></div></div>
+          <div class="bar-row"><span>Junho</span><div class="bars"><b class="bar good-bar" style="width:62%">16 em dia</b><b class="bar warn-bar" style="width:27%">7 médio</b><b class="bar danger-bar" style="width:35%">9 atrasados</b></div></div>
+        </div>
+      </article>
+
+      <article class="panel status-panel">
+        <div class="panel-header"><div><span class="section-label">Status atual</span><h2>Junho 2026</h2></div></div>
+        <div class="donut-wrap">
+          <div class="donut"></div>
+          <ul class="legend">
+            <li><span class="dot green"></span>16 em dia</li>
+            <li><span class="dot yellow"></span>7 atenção</li>
+            <li><span class="dot red"></span>9 atrasados</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="panel">
+        <div class="panel-header"><div><span class="section-label">Ranking de risco</span><h2>Alunos com maior atraso</h2></div></div>
+        <div class="risk-list" id="riskList"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-header"><div><span class="section-label">Atenção preventiva</span><h2>Alunos com 1 módulo em atraso</h2></div></div>
+        <div class="preventive-grid" id="preventiveList"></div>
+      </article>
+    </section>
+
+    <section class="panel full">
+      <div class="panel-header"><div><span class="section-label">Base consolidada</span><h2>Base completa de junho</h2></div><span class="pill" id="countPill">33 alunos</span></div>
+      <div class="table-wrap">
+        <table id="studentsTable">
+          <thead><tr><th>Aluno</th><th>Curso</th><th>Status</th><th>Módulos em atraso</th><th>Risco</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel full observations">
+      <div class="panel-header"><div><span class="section-label">Observações</span><h2>Leitura institucional dos indicadores</h2></div></div>
+      <div class="obs-grid">
+        <article><b>1. Evolução dos indicadores</b><p>Entre fevereiro e junho de 2026 foi observada uma redução significativa dos casos de atraso pedagógico. Os alunos classificados como atrasados passaram de 25 para 9, representando uma redução aproximada de 64% no período analisado.</p></article>
+        <article><b>2. Efetividade das ações pedagógicas</b><p>Os métodos de acompanhamento aplicados pela equipe Decole ao longo do semestre, incluindo monitoramento individualizado, incentivo às reposições e acompanhamento contínuo da evolução dos alunos, têm demonstrado resultados positivos na redução dos atrasos e na regularização do progresso acadêmico.</p><p>Os indicadores observados entre fevereiro e junho apontam uma melhora consistente nos níveis de acompanhamento e participação dos alunos, evidenciando a efetividade das estratégias adotadas pela instituição.</p></article>
+        <article><b>3. Monitoramento contínuo</b><p>Apesar da melhora observada, ainda existe um grupo reduzido de alunos que demanda acompanhamento mais próximo devido ao acúmulo de módulos em atraso. Esses casos permanecem sendo monitorados individualmente para evitar evasão e favorecer a conclusão dos cursos.</p></article>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <strong>Dashboard Pedagógico – Informática • Professora Responsável: Yasmin Vizeu</strong>
+      <span>Este dashboard contempla exclusivamente os alunos acompanhados pela professora Yasmin Vizeu. Alunos pertencentes às turmas de sábado, bem como alunos transferidos para os horários conduzidos pela professora Nathalia, não foram contabilizados neste relatório.</span>
+    </footer>
+  </main>
+
+  <section class="print-report" id="printReport"></section>
+
+  <script src="script.js"></script>
+</body>
+</html>
